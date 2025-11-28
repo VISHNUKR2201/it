@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechSphere - IT Solutions & Software Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary: #2563eb;
+            --secondary: #7c3aed;
+            --accent: #f59e0b;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        /* Improve outline button contrast on light sections */
+        .ai-infrastructure .btn-outline {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .ai-infrastructure .btn-outline:hover {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 3000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 10px 0;
+            background: rgba(255, 255, 255, 0.98);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            transition: var(--transition);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            z-index: 1001;
+        }
+
+        .logo-img {
+            height: 45px;
+            transition: var(--transition);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links li {
+            position: relative;
+            margin: 0 12px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 8px 15px;
+            border-radius: 8px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            background: rgba(37, 99, 235, 0.05);
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--dark);
+            transition: var(--transition);
+            padding: 8px;
+            z-index: 1001;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 8px;
+            width: 45px;
+            height: 45px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hamburger:hover {
+            color: var(--primary);
+            background: rgba(37, 99, 235, 0.1);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: white;
+            z-index: 2000;
+            padding: 80px 30px 30px;
+            transform: translateX(-100%);
+            transition: var(--transition);
+            overflow-y: auto;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .mobile-menu.active {
+            transform: translateX(0);
+            pointer-events: auto;
+            opacity: 1;
+        }
+
+        .mobile-menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 30px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: white;
+            z-index: 2001;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .mobile-menu-logo {
+            height: 40px;
+        }
+
+        .close-menu {
+            position: fixed;
+            top: calc(env(safe-area-inset-top, 0) + 64px);
+            right: calc(env(safe-area-inset-right, 0) + 16px);
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: #000;
+            transition: opacity 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border: none;
+            z-index: 3000;
+        }
+
+        .close-menu:hover {
+            opacity: 0.7;
+        }
+
+        .mobile-links {
+            list-style: none;
+        }
+
+        .mobile-links li {
+            margin-bottom: 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .mobile-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-size: 1.05rem;
+            font-weight: 500;
+            display: block;
+            padding: 12px 0;
+            transition: var(--transition);
+        }
+
+        .mobile-links a:hover {
+            color: var(--primary);
+            padding-left: 10px;
+        }
+
+        /* Dropdown Menu Styles */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            padding: 10px 0;
+            list-style: none;
+            min-width: 180px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: var(--transition);
+        }
+
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu li {
+            margin: 0;
+        }
+
+        .dropdown-menu a {
+            padding: 10px 20px;
+            display: block;
+        }
+
+        .mobile-dropdown-toggle {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .mobile-dropdown-menu {
+            list-style: none;
+            padding-left: 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: var(--transition);
+            background: rgba(0, 0, 0, 0.02);
+        }
+
+        .mobile-dropdown.active .mobile-dropdown-menu {
+            max-height: 200px;
+        }
+
+        .mobile-dropdown-menu li {
+            border-bottom: none;
+        }
+
+        .mobile-dropdown-menu a {
+            padding: 8px 0;
+            font-size: 1rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            overflow: hidden;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('Picflow Images Nov 24/programming-background-with-person-working-with-codes-computer.webp');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.6), rgba(124, 58, 237, 0.6));
+            z-index: 0;
+        }
+
+        .slide-content {
+            max-width: 800px;
+            padding: 0 20px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: var(--transition);
+            position: relative;
+            z-index: 1;
+        }
+
+        .slide-content.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .slide-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            z-index: 10;
+            cursor: pointer;
+        }
+
+        .scroll-down a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.9rem;
+            padding: 10px;
+        }
+
+        .scroll-down a i {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0) translateX(-50%);
+            }
+            40% {
+                transform: translateY(-10px) translateX(-50%);
+            }
+            60% {
+                transform: translateY(-5px) translateX(-50%);
+            }
+        }
+
+        /* AI Infrastructure Section */
+        .ai-infrastructure {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+
+        .ai-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .ai-text {
+            flex: 1;
+        }
+
+        .ai-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .ai-text p {
+            color: var(--gray);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .ai-stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .ai-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            transform: translateX(50px);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .ai-image.animate {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .ai-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* AI Innovations Section */
+        .ai-innovations {
+            background: white;
+        }
+
+        .innovation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .innovation-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            transform: translateY(30px);
+            opacity: 0;
+        }
+
+        .innovation-card.animate {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .innovation-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .innovation-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .innovation-icon i {
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .innovation-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .innovation-card p {
+            color: var(--gray);
+        }
+
+        /* Clients Section */
+        .clients {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+
+        .client-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .client-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            transform: translateY(30px);
+            opacity: 0;
+        }
+
+        .client-card.animate {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .client-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .client-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .client-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .client-card:hover .client-image img {
+            transform: scale(1.05);
+        }
+
+        .client-content {
+            padding: 25px;
+        }
+
+        .client-category {
+            display: inline-block;
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+
+        .client-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .client-content p {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .client-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .client-link i {
+            margin-left: 5px;
+            transition: var(--transition);
+        }
+
+        .client-link:hover {
+            color: var(--secondary);
+        }
+
+        .client-link:hover i {
+            transform: translateX(5px);
+        }
+
+        /* Services Section */
+        .services {
+            background: white;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 10px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            transform: translateY(30px);
+            opacity: 0;
+        }
+
+        .service-card.animate {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+        }
+
+        .service-icon i {
+            color: white;
+            font-size: 2rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .service-card p {
+            color: var(--gray);
+            margin-bottom: 25px;
+        }
+
+        /* Subscription Section */
+        .subscription {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            padding: 100px 0;
+        }
+
+        .pricing-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            width: 100%;
+            max-width: 350px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .pricing-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+
+        .pricing-header {
+            margin-bottom: 30px;
+        }
+
+        .plan-name {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .plan-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .plan-period {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .plan-features li {
+            padding: 12px 0;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+
+        .plan-features li i {
+            color: var(--primary);
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+
+        .plan-button {
+            width: 100%;
+        }
+
+        .plan-button .btn {
+            width: 100%;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Background Animation */
+        .background-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(37, 99, 235, 0.05);
+            animation: float 15s infinite linear;
+        }
+
+        .logo-icon {
+            position: absolute;
+            font-size: 1.5rem;
+            color: rgba(37, 99, 235, 0.1);
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 80px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .footer-logo {
+            margin-bottom: 20px;
+        }
+
+        .footer-logo img {
+            height: 50px;
+            width: auto;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .footer-social a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-map {
+            margin-top: 40px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .footer-map iframe {
+            width: 100%;
+            height: 300px;
+            border: none;
+            display: block;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        footer .footer-logo, footer .footer-content .logo { position: relative; z-index: 0; }
+
+        @media (max-width: 768px) {
+            .footer-map iframe {
+                height: 250px;
+            }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hamburger {
+                display: flex;
+                position: fixed;
+                top: calc(env(safe-area-inset-top, 0) + 14px);
+                right: calc(env(safe-area-inset-right, 0) + 16px);
+                z-index: 3001;
+            }
+            
+            .navbar {
+                gap: 15px;
+            }
+            
+            .slide-content h1 {
+                font-size: 2.8rem;
+            }
+
+            .ai-content {
+                flex-direction: column;
+            }
+
+            .ai-image {
+                order: -1;
+                margin-bottom: 30px;
+            }
+
+            .ai-stats {
+                justify-content: center;
+            }
+
+            .pricing-container {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                height: auto;
+                min-height: 100vh;
+                background-attachment: scroll;
+            }
+            
+            .slide-content {
+                padding: 80px 20px 60px;
+            }
+            
+            .slide-content h1 {
+                font-size: 2rem;
+            }
+            
+            .slide-content p {
+                font-size: 1rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 12px;
+            }
+            
+            .btn {
+                width: 200px;
+                text-align: center;
+            }
+            
+            .navbar {
+                padding: 10px 0;
+            }
+            
+            .logo-img {
+                height: 38px;
+            }
+            
+            .hamburger {
+                font-size: 1.6rem;
+                width: 42px;
+                height: 42px;
+            }
+            
+            .scroll-down {
+                position: relative;
+                bottom: auto;
+                left: auto;
+                margin-top: 40px;
+                transform: none;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .ai-text h2 {
+                font-size: 2rem;
+            }
+
+            .ai-stats {
+                flex-wrap: wrap;
+            }
+
+            .cta h2 {
+                font-size: 2rem;
+            }
+
+            .cta p {
+                font-size: 1rem;
+            }
+
+            .pricing-card {
+                max-width: 100%;
+            }
+
+            /* Center footer content and logo on mobile */
+            footer .footer-content {
+                justify-items: center;
+                text-align: center;
+            }
+
+            .footer-logo img {
+                display: block;
+                margin: 0 auto;
+            }
+
+            .footer-social {
+                justify-content: center;
+            }
+
+            .footer-column h3::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .slide-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .ai-text h2 {
+                font-size: 1.8rem;
+            }
+            
+            .cta h2 {
+                font-size: 1.8rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            /* Fix for white space on mobile */
+            html, body {
+                max-width: 100%;
+                overflow-x: hidden;
+            }
+            
+            .mobile-menu {
+                width: 100%;
+            }
+        }
+
+        /* Pricing Navigation Link */
+        .pricing-nav {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .pricing-nav:hover {
+            color: var(--primary);
+            background: rgba(37, 99, 235, 0.05);
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="background-animation" id="backgroundAnimation"></div>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <img src="Picflow Images Nov 24/logo-removebg-preview.webp" alt="TechSphere Logo" class="logo-img">
+                </a>
+                
+                
+                <ul class="nav-links">
+                    <li class="dropdown">
+                        <a href="javascript:void(0)">Home <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="index.html">Home 1</a></li>
+                            
+                        </ul>
+                    </li>
+                    <li><a href="#subscription" class="pricing-nav">Pricing</a></li>
+                </ul>
+                
+                <div class="hamburger">☰</div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <div class="mobile-menu-header">
+            <img src="Picflow Images Nov 24/logo-removebg-preview.webp" alt="TechSphere Logo" class="mobile-menu-logo">
+            <div class="close-menu">✕</div>
+        </div>
+        <ul class="mobile-links">
+            <li class="mobile-dropdown">
+                <a href="javascript:void(0)" class="mobile-dropdown-toggle">Home <i class="fas fa-chevron-down"></i></a>
+                <ul class="mobile-dropdown-menu">
+                    <li><a href="index.html">Home page 1</a></li>
+                    <li><a href="homepage2.html">Home page 2</a></li>
+                </ul>
+            </li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="career.html">Career</a></li>
+            <li><a href="hr-employers.html">HR Employers</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="login.html">Login/Signup</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-slider">
+            <div class="slide active">
+                <div class="slide-content">
+                    <h1>Innovative Technology Solutions for Modern Businesses</h1>
+                    <p>Empowering enterprises with next-generation IT infrastructure, cloud computing, and digital transformation services. Experience the future of technology today.</p>
+                    <div class="hero-buttons">
+                        <a href="404homepage2.html" class="btn">Discover More</a>
+                        <a href="404homepage2.html" class="btn btn-outline">Get Started</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-down">
+            <a href="#ai-infrastructure">
+                <i class="fas fa-chevron-down"></i>
+                <span>Scroll Down</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- AI Infrastructure Section -->
+    <section id="ai-infrastructure" class="ai-infrastructure">
+        <div class="container">
+            <div class="ai-content">
+                <div class="ai-text">
+                    <h2>AI Infrastructure Innovation Unleashed</h2>
+                    <p>Next-generation AI infrastructure with massive superclusters, high-speed networking, and multicloud flexibility. Enterprise-grade AI solutions with unparalleled performance and scalability.</p>
+                    <div class="hero-buttons">
+                        <a href="404homepage2.html" class="btn">Get AI Assessment</a>
+                        <a href="404homepage2.html" class="btn btn-outline">Explore Solutions</a>
+                    </div>
+                    <div class="ai-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">10K+</div>
+                            <div class="stat-label">GPUs Deployed</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">99.9%</div>
+                            <div class="stat-label">Uptime SLA</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">60%</div>
+                            <div class="stat-label">Cost Savings</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="ai-image">
+                    <img src="Picflow Images Nov 24/3d-rendering-website-hosting-concept.webp" alt="AI Infrastructure">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Innovations Section -->
+    <section class="ai-innovations">
+        <div class="container">
+            <div class="section-title">
+                <h2>AI Infrastructure Innovations</h2>
+                <p>Next-Generation AI Infrastructure Solutions</p>
+            </div>
+            <div class="innovation-grid">
+                <div class="innovation-card">
+                    <div class="innovation-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Enterprise Security</h3>
+                    <p>Zero-trust architecture with end-to-end encryption and compliance frameworks for maximum data protection.</p>
+                </div>
+                <div class="innovation-card">
+                    <div class="innovation-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h3>AI Supercluster</h3>
+                    <p>Massive supercluster with next-generation NVIDIA GPUs and high-performance computing capabilities.</p>
+                </div>
+                <div class="innovation-card">
+                    <div class="innovation-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>High-Speed Networking</h3>
+                    <p>Advanced networking with ultra-low latency for distributed AI training and real-time processing.</p>
+                </div>
+                <div class="innovation-card">
+                    <div class="innovation-icon">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <h3>Multicloud Integration</h3>
+                    <p>Seamless integration across cloud environments with unified licensing and management.</p>
+                </div>
+                <div class="innovation-card">
+                    <div class="innovation-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3>AI Infrastructure</h3>
+                    <p>Purpose-built infrastructure optimized for machine learning workloads and AI model training.</p>
+                </div>
+                <div class="innovation-card">
+                    <div class="innovation-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Performance Scaling</h3>
+                    <p>Linear scaling across thousands of GPUs for massive AI models and complex computations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clients Section -->
+    <section id="clients" class="clients">
+        <div class="container">
+            <div class="section-title">
+                <h2>Trusted by Industry Leaders</h2>
+                <p>Discover how global enterprises leverage our AI infrastructure</p>
+            </div>
+            <div class="client-grid">
+                <div class="client-card">
+                    <div class="client-image">
+                        <img src="Picflow Images Nov 24/innovative-futuristic-classroom-students.webp" alt="Omega Healthcare">
+                    </div>
+                    <div class="client-content">
+                        <span class="client-category">Websites & Web Applications</span>
+                        <h3>Websites & Web Applications</h3>
+                        <p>The healthcare solutions provider integrates multiple acquisitions and unifies technology and processes with our cloud ERP, EPM, and HCM solutions.</p>
+                        <a href="404homepage2.html" class="client-link">Read the story <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="client-card">
+                    <div class="client-image">
+                        <img src="Picflow Images Nov 24/ecommerce.webp" alt="Panasonic Electric Works">
+                    </div>
+                    <div class="client-content">
+                        <span class="client-category">Manufacturing</span>
+                        <h3>Strategic Planning</h3>
+                        <p>India's leading provider of electrical systems migrates its operations to our cloud platform, improving customer satisfaction and operational efficiency.</p>
+                        <a href="404homepage2.html" class="client-link">Read the story <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="client-card">
+                    <div class="client-image">
+                        <img src="Picflow Images Nov 24/Cloud-Migration-blog.webp" alt="MACOM">
+                    </div>
+                    <div class="client-content">
+                        <span class="client-category">Financial Services</span>
+                        <h3>TECH TRAININGS</h3>
+                        <p>The IT services firm speeds up loan application reviews, business reports, and disaster recovery with our cloud infrastructure and data warehouse solutions.</p>
+                        <a href="404homepage2.html" class="client-link">Read the story <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our AI Services</h2>
+                <p>Comprehensive AI Infrastructure Solutions</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Cloud Applications</h3>
+                    <p>A complete suite of cloud applications delivering consistent processes and data across your business operations.</p>
+                    <a href="404homepage2.html" class="btn">Learn More</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3>Cloud Infrastructure</h3>
+                    <p>An automated, secure platform for migrating enterprise workloads and building new cloud native applications.</p>
+                    <a href="404homepage2.html" class="btn">Learn More</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI Solutions</h3>
+                    <p>Advanced AI and machine learning solutions to transform your business processes and decision-making.</p>
+                    <a href="404homepage2.html" class="btn">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subscription Section -->
+    <section id="subscription" class="subscription">
+        <div class="container">
+            <div class="section-title">
+                <h2>Choose Your Plan</h2>
+                <p>Select the perfect subscription plan for your business needs</p>
+            </div>
+            <div class="pricing-container">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3 class="plan-name">Basic</h3>
+                        <div class="plan-price">$19.99</div>
+                        <div class="plan-period">per month</div>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Lorem ipsum dolor amet.</li>
+                        <li><i class="fas fa-check"></i> Consecuer adipiscing elit.</li>
+                        <li><i class="fas fa-check"></i> Sed diam nonorum euism.</li>
+                        <li><i class="fas fa-check"></i> Tincint laoreet tam dolore.</li>
+                        <li><i class="fas fa-check"></i> Magna aliquam eratn.</li>
+                    </ul>
+                    <div class="plan-button">
+                        <a href="404homepage2.html" class="btn">select</a>
+                    </div>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3 class="plan-name">Standard</h3>
+                        <div class="plan-price">$27.99</div>
+                        <div class="plan-period">per month</div>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Lorem ipsum dolor amet.</li>
+                        <li><i class="fas fa-check"></i> Consecuer adipiscing elit.</li>
+                        <li><i class="fas fa-check"></i> Sed diam nonorum euism.</li>
+                        <li><i class="fas fa-check"></i> Tincint laoreet tam dolore.</li>
+                        <li><i class="fas fa-check"></i> Magna aliquam eratn.</li>
+                    </ul>
+                    <div class="plan-button">
+                        <a href="404homepage2.html" class="btn">select</a>
+                    </div>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3 class="plan-name">Premium</h3>
+                        <div class="plan-price">$49.99</div>
+                        <div class="plan-period">per month</div>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Lorem ipsum dolor amet.</li>
+                        <li><i class="fas fa-check"></i> Consecuer adipiscing elit.</li>
+                        <li><i class="fas fa-check"></i> Sed diam nonorum euism.</li>
+                        <li><i class="fas fa-check"></i> Tincint laoreet tam dolore.</li>
+                        <li><i class="fas fa-check"></i> Magna aliquam eratn.</li>
+                    </ul>
+                    <div class="plan-button">
+                        <a href="404homepage2.html" class="btn">select</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Transform Your AI Infrastructure?</h2>
+                <p>Let's build the future of AI together. Start your digital transformation journey today with our cutting-edge solutions.</p>
+                <div class="cta-buttons">
+                    <a href="404homepage2.html" class="btn btn-outline">Start Your Journey</a>
+                    <a href="404homepage2.html" class="btn">View Case Studies</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <img src="Picflow Images Nov 24/logo-removebg-preview.webp" alt="Company Logo">
+                    </div>
+                    <p>Leading provider of next-generation IT infrastructure, AI solutions, and digital transformation services for modern enterprises.</p>
+                    <div class="footer-social">
+                        <a href="404homepage2.html"><i class="fab fa-facebook-f"></i></a>
+                        <a href="404homepage2.html"><i class="fab fa-twitter"></i></a>
+                        <a href="404homepage2.html"><i class="fab fa-instagram"></i></a>
+                        <a href="404homepage2.html"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="404homepage2.html">Home</a></li>
+                        <li><a href="#subscription">Pricing</a></li>
+                        <li><a href="404homepage2.html">Services</a></li>
+                        <li><a href="404homepage2.html">About Us</a></li>
+                        <li><a href="404homepage2.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="404homepage2.html">Cloud Infrastructure</a></li>
+                        <li><a href="404homepage2.html">AI Solutions</a></li>
+                        <li><a href="404homepage2.html">Data Analytics</a></li>
+                        <li><a href="404homepage2.html">Cybersecurity</a></li>
+                        <li><a href="404homepage2.html">Digital Transformation</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> HMR complex,salem,tamilnadu</li>
+                        <li><i class="fas fa-phone"></i> +91 9876543210</li>
+                        <li><i class="fas fa-envelope"></i> info@techsphere.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-map">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3908.2076489447896!2d78.14489897507652!3d11.656109988636!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3babf1ccf52825b1%3A0x2a61f7d8e9c3b8a!2sHMR%20Complex!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 TechSphere. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const closeMenu = document.querySelector('.close-menu');
+
+        hamburger.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+            document.body.classList.add('menu-open');
+            document.body.style.overflow = 'hidden';
+        });
+
+        closeMenu.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+            document.body.classList.remove('menu-open');
+            document.body.style.overflow = 'auto';
+        });
+
+        const headerCloseX = document.querySelector('.header-close-x');
+        if (headerCloseX) {
+            headerCloseX.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.classList.remove('menu-open');
+                document.body.style.overflow = 'auto';
+            });
+        }
+
+        // Mobile dropdown functionality
+        const mobileDropdowns = document.querySelectorAll('.mobile-dropdown-toggle');
+        mobileDropdowns.forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                const parent = item.parentElement;
+                parent.classList.toggle('active');
+            });
+        });
+
+        // Close mobile menu when clicking on links (except dropdown toggles)
+        document.querySelectorAll('.mobile-menu a:not(.mobile-dropdown-toggle)').forEach(a => {
+            a.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.classList.remove('menu-open');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // Header Scroll Effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Hero content animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const slideContent = document.querySelector('.slide-content');
+            setTimeout(() => {
+                slideContent.classList.add('animate');
+            }, 500);
+            
+            // Fix for initial white space on mobile
+            setTimeout(() => {
+                document.body.style.overflowX = 'hidden';
+            }, 100);
+        });
+
+        // Animation on scroll
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.ai-image, .innovation-card, .client-card, .service-card, .pricing-card');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('animate');
+                }
+            });
+        }
+
+        // Initial check for elements in viewport
+        animateOnScroll();
+
+        // Check for elements in viewport on scroll
+        window.addEventListener('scroll', animateOnScroll);
+
+        // Background Animation
+        function createBackgroundAnimation() {
+            const animationContainer = document.getElementById('backgroundAnimation');
+            const softwareLogos = ['<i class="fab fa-js-square"></i>', '<i class="fab fa-python"></i>', '<i class="fab fa-java"></i>', '<i class="fab fa-react"></i>', '<i class="fab fa-angular"></i>', '<i class="fab fa-vuejs"></i>', '<i class="fab fa-node-js"></i>', '<i class="fab fa-aws"></i>', '<i class="fab fa-microsoft"></i>', '<i class="fab fa-google"></i>'];
+            
+            // Create bubbles
+            for (let i = 0; i < 15; i++) {
+                const bubble = document.createElement('div');
+                bubble.classList.add('bubble');
+                const size = Math.random() * 100 + 50;
+                bubble.style.width = `${size}px`;
+                bubble.style.height = `${size}px`;
+                bubble.style.left = `${Math.random() * 100}%`;
+                bubble.style.animationDuration = `${Math.random() * 20 + 10}s`;
+                bubble.style.animationDelay = `${Math.random() * 5}s`;
+                animationContainer.appendChild(bubble);
+            }
+            
+            // Create software logos
+            for (let i = 0; i < 20; i++) {
+                const logo = document.createElement('div');
+                logo.classList.add('logo-icon');
+                logo.innerHTML = softwareLogos[Math.floor(Math.random() * softwareLogos.length)];
+                logo.style.left = `${Math.random() * 100}%`;
+                logo.style.animationDuration = `${Math.random() * 25 + 15}s`;
+                logo.style.animationDelay = `${Math.random() * 10}s`;
+                logo.style.fontSize = `${Math.random() * 1.5 + 1}rem`;
+                animationContainer.appendChild(logo);
+            }
+        }
+
+        // Initialize background animation
+        createBackgroundAnimation();
+
+        // Smooth scroll to section function
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+
+        // Pricing navigation
+        document.querySelectorAll('.pricing-nav').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                scrollToSection('subscription');
+                
+                // Close mobile menu if open
+                if (mobileMenu.classList.contains('active')) {
+                    mobileMenu.classList.remove('active');
+                    document.body.classList.remove('menu-open');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
